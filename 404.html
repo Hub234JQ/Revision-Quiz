@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revision Quiz is now LockInLah</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hub234jq.github.io/LockInLah/">
+<link rel="manifest" href="/Revision-Quiz/manifest.webmanifest">
+<link rel="icon" href="/LockInLah/icons/icon-192.png">
+<meta name="theme-color" content="#0a0d18">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0d18;color:#e8ecf8;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:26rem}img{width:88px;height:88px;border-radius:20px}h1{font-size:24px;margin:16px 0 8px}p{color:#9aa3bd;margin:0 0 12px}
+a.btn{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:999px;background:#a5b4fc;color:#0a0d18;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<img src="/LockInLah/icons/icon-192.png" alt="">
+<h1>Revision Quiz is now LockInLah</h1>
+<p>Taking you there now. Your projects and progress are kept.</p>
+<p id="app-note" hidden>Using the old app from your home screen? Remove it, then install LockInLah from the new page to get the new name and icon.</p>
+<a class="btn" id="go" href="https://hub234jq.github.io/LockInLah/">Open LockInLah</a>
+</main>
+<script>
+(function(){
+  var rest=location.pathname.replace(/^\/Revision-Quiz\/?/i,'');
+  var target='https://hub234jq.github.io/LockInLah/'+rest+location.search+location.hash;
+  document.getElementById('go').href=target;
+  var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(app)document.getElementById('app-note').hidden=false;
+  var jobs=[];
+  if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).catch(function(){}));
+  if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}).catch(function(){}));
+  Promise.all(jobs).then(function(){setTimeout(function(){location.replace(target)},app?4000:600)});
+})();
+</script>
+</body>
+</html>
